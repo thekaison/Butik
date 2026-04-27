@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
-  <title>Butik Näharbeiten | Handarbeit meiner Mutter</title>
+  <title>Butik Näharbeiten | Exklusive Handanfertigungen</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -36,7 +36,7 @@
       --radius-sm: 12px;
     }
     .navbar {
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(14px);
       padding: 0.9rem 2.5rem;
       display: flex;
@@ -70,7 +70,8 @@
       gap: 1.5rem;
       align-items: center;
     }
-    .icon-btn, .home-btn {
+    .icon-btn,
+    .home-btn {
       background: none;
       border: none;
       font-size: 1.5rem;
@@ -85,7 +86,8 @@
       align-items: center;
       justify-content: center;
     }
-    .icon-btn:hover, .home-btn:hover {
+    .icon-btn:hover,
+    .home-btn:hover {
       background: #f7eaea;
       color: var(--primary-dark);
       transform: scale(1.05);
@@ -245,7 +247,10 @@
     }
     .overlay {
       position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
       background: rgba(0,0,0,0.25);
       backdrop-filter: blur(2px);
       z-index: 150;
@@ -291,7 +296,10 @@
     .modal {
       display: none;
       position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
       background: rgba(0,0,0,0.3);
       backdrop-filter: blur(3px);
       align-items: center;
@@ -314,7 +322,8 @@
     }
     .close-modal {
       position: absolute;
-      top: 14px; right: 18px;
+      top: 14px;
+      right: 18px;
       font-size: 1.8rem;
       cursor: pointer;
       color: #888;
@@ -323,7 +332,9 @@
     .close-modal:hover {
       color: #333;
     }
-    input, textarea, select {
+    input,
+    textarea,
+    select {
       width: 100%;
       padding: 0.8rem 1rem;
       margin: 0.5rem 0 1rem;
@@ -333,7 +344,8 @@
       background: #fefcfb;
       transition: 0.2s;
     }
-    input:focus, textarea:focus {
+    input:focus,
+    textarea:focus {
       outline: none;
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(212,165,165,0.2);
@@ -358,7 +370,8 @@
     .admin-panel.active {
       display: block;
     }
-    .order-item {
+    .order-item,
+    .message-item {
       background: #fdf7f7;
       border-radius: 18px;
       padding: 1.2rem;
@@ -377,7 +390,8 @@
       margin-top: auto;
       font-size: 0.9rem;
     }
-    .btn-delete-order {
+    .btn-delete-order,
+    .btn-delete-message {
       background: #fff0f0;
       border: 1px solid #e6c0c0;
       color: #b14444;
@@ -387,10 +401,21 @@
       font-size: 0.8rem;
       transition: 0.2s;
     }
-    .btn-delete-order:hover {
+    .btn-delete-order:hover,
+    .btn-delete-message:hover {
       background: #d66b6b;
       color: white;
       border-color: #d66b6b;
+    }
+    .contact-btn {
+      background: var(--primary-dark);
+      color: white;
+      border: none;
+      padding: 0.5rem 1.5rem;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 500;
+      margin-left: 0.5rem;
     }
     @media (max-width: 600px) {
       .navbar {
@@ -414,11 +439,12 @@
 <body>
   <!-- NAVBAR -->
   <nav class="navbar">
-    <div class="logo">Butik Näharbeiten<span>Handarbeit meiner Mutter</span></div>
+    <div class="logo">Butik Näharbeiten<span>Exklusive Handanfertigungen</span></div>
     <div class="nav-icons">
       <button class="home-btn" id="homeBtn" title="Startseite">🏠</button>
       <button class="icon-btn" id="favBtn" title="Favoriten">♡<span class="badge" id="favCount" style="display:none;">0</span></button>
       <button class="icon-btn" id="cartBtn" title="Warenkorb">🛒<span class="badge" id="cartBadge" style="display:none;">0</span></button>
+      <button class="contact-btn" id="contactBtn" title="Nachricht senden">📩 Kontakt</button>
       <button class="admin-link" id="adminBtn">🔐 Verwaltung</button>
     </div>
   </nav>
@@ -442,7 +468,7 @@
         <span>Gesamt:</span>
         <span id="cartTotal">0,00 €</span>
       </div>
-      <button class="btn btn-block" id="checkoutBtn">Bestellung abschließen</button>
+      <button class="btn btn-block" id="checkoutBtn">Zur Kasse</button>
     </div>
   </div>
 
@@ -458,7 +484,7 @@
     </div>
   </div>
 
-  <!-- BESTELLFORMULAR MODAL -->
+  <!-- BESTELLFORMULAR MODAL (Not alanı KALDIRILDI) -->
   <div class="modal" id="orderModal">
     <div class="modal-content">
       <span class="close-modal" id="closeOrderModal">✕</span>
@@ -466,15 +492,26 @@
       <input type="text" id="customerName" placeholder="Vor- und Nachname" required>
       <input type="tel" id="customerPhone" placeholder="Telefonnummer" required>
       <textarea id="customerAddress" placeholder="Adresse" rows="3"></textarea>
-      <textarea id="orderNote" placeholder="Ihre Nachricht (Farbe, Größe…)" rows="2"></textarea>
-      <button class="btn btn-block" id="submitOrder">Bestellung senden</button>
-      <p style="font-size:0.8rem; margin-top:0.7rem; color:#9e8b8b;">Ihre Bestellung wird gespeichert, wir melden uns schnellstmöglich.</p>
+      <p style="font-size:0.8rem; color:#9e8b8b; margin-bottom:1rem;">Die bestellten Artikel sind Unikate – kein Umtausch.</p>
+      <button class="btn btn-block" id="submitOrder">Bestellung verbindlich senden</button>
+    </div>
+  </div>
+
+  <!-- KONTAKT / NACHRICHT MODAL -->
+  <div class="modal" id="contactModal">
+    <div class="modal-content">
+      <span class="close-modal" id="closeContactModal">✕</span>
+      <h2 style="font-family:'Playfair Display',serif;">📩 Nachricht an uns</h2>
+      <input type="text" id="contactName" placeholder="Ihr Name" required>
+      <input type="email" id="contactEmail" placeholder="Ihre E-Mail">
+      <textarea id="contactMessage" placeholder="Ihre Nachricht..." rows="4" required></textarea>
+      <button class="btn btn-block" id="sendContactBtn">Nachricht senden</button>
     </div>
   </div>
 
   <!-- ADMIN MODAL -->
   <div class="modal" id="adminModal">
-    <div class="modal-content" style="max-width:750px;">
+    <div class="modal-content" style="max-width:780px;">
       <span class="close-modal" id="closeAdminModal">✕</span>
       <div id="adminLogin">
         <h3 style="font-family:'Playfair Display',serif;">🔑 Administrator-Login</h3>
@@ -484,9 +521,10 @@
       <div id="adminPanel" class="admin-panel">
         <h3 style="font-family:'Playfair Display',serif;">Verwaltungspanel</h3>
         <div style="display:flex; gap:0.5rem; margin:1.2rem 0; flex-wrap:wrap;">
-          <button class="btn btn-outline admin-tab active" data-tab="addProduct">➕ Produkt hinzufügen</button>
-          <button class="btn btn-outline admin-tab" data-tab="manageProducts">📦 Produkte verwalten</button>
+          <button class="btn btn-outline admin-tab active" data-tab="addProduct">➕ Produkt</button>
+          <button class="btn btn-outline admin-tab" data-tab="manageProducts">📦 Produkte</button>
           <button class="btn btn-outline admin-tab" data-tab="orders">📋 Bestellungen</button>
+          <button class="btn btn-outline admin-tab" data-tab="messages">✉️ Nachrichten</button>
         </div>
         <div id="addProduct" class="admin-tab-content">
           <label>Produktfoto</label>
@@ -503,24 +541,26 @@
         <div id="orders" class="admin-tab-content" style="display:none;">
           <div id="orderListAdmin"></div>
         </div>
+        <div id="messages" class="admin-tab-content" style="display:none;">
+          <div id="messageListAdmin"></div>
+        </div>
       </div>
     </div>
   </div>
 
   <div id="toast" style="position:fixed; bottom:30px; right:30px; background:#4a3535; color:white; padding:0.9rem 1.8rem; border-radius:40px; z-index:999; display:none; box-shadow:0 10px 25px rgba(0,0,0,0.2); font-weight:500;"></div>
 
-  <footer>© 2025 Butik Näharbeiten – Mit Liebe von meiner Mutter handgefertigt.</footer>
+  <footer>© 2025 Butik Näharbeiten – Mit Liebe zum Detail gefertigt.</footer>
 
   <script>
     (() => {
-      // ---------- SPEICHER ----------
       const STORAGE_PRODUCTS = 'butik_products';
       const STORAGE_ORDERS = 'butik_orders';
       const STORAGE_FAVORITES = 'butik_favorites';
       const STORAGE_CART = 'butik_cart';
+      const STORAGE_MESSAGES = 'butik_messages';
       const STORAGE_ADMIN_PASS = 'butik_admin_pass';
 
-      // Admin-Passwort hart auf 'hakpindem' setzen (überschreibt alte Werte)
       localStorage.setItem(STORAGE_ADMIN_PASS, 'hakpindem');
 
       const getProducts = () => JSON.parse(localStorage.getItem(STORAGE_PRODUCTS) || '[]');
@@ -531,6 +571,8 @@
       const saveFavorites = (f) => localStorage.setItem(STORAGE_FAVORITES, JSON.stringify(f));
       const getCart = () => JSON.parse(localStorage.getItem(STORAGE_CART) || '[]');
       const saveCart = (c) => localStorage.setItem(STORAGE_CART, JSON.stringify(c));
+      const getMessages = () => JSON.parse(localStorage.getItem(STORAGE_MESSAGES) || '[]');
+      const saveMessages = (m) => localStorage.setItem(STORAGE_MESSAGES, JSON.stringify(m));
 
       function formatEuro(value) {
         return parseFloat(value).toFixed(2).replace('.', ',') + ' €';
@@ -554,6 +596,7 @@
       let currentProductId = null;
 
       const orderModal = document.getElementById('orderModal');
+      const contactModal = document.getElementById('contactModal');
       const adminModal = document.getElementById('adminModal');
 
       function showToast(msg, duration = 2200) {
@@ -563,28 +606,18 @@
       }
 
       function updateCartBadge() {
-        const cart = getCart();
-        const total = cart.reduce((s, i) => s + i.quantity, 0);
-        if (total > 0) {
-          cartBadge.textContent = total;
-          cartBadge.style.display = 'inline';
-        } else {
-          cartBadge.style.display = 'none';
-        }
+        const total = getCart().reduce((s, i) => s + i.quantity, 0);
+        cartBadge.style.display = total > 0 ? 'inline' : 'none';
+        if (total > 0) cartBadge.textContent = total;
       }
 
       function updateFavBadge() {
         const favs = getFavorites();
-        if (favs.length > 0) {
-          favCountSpan.textContent = favs.length;
-          favCountSpan.style.display = 'inline';
-        } else {
-          favCountSpan.style.display = 'none';
-        }
+        favCountSpan.style.display = favs.length > 0 ? 'inline' : 'none';
+        if (favs.length > 0) favCountSpan.textContent = favs.length;
       }
 
-      function renderProducts() {
-        const products = getProducts();
+      function renderProducts(products = getProducts()) {
         if (products.length === 0) {
           productGrid.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:#b09b9b; padding:2rem;">Noch keine Produkte vorhanden. 🧵</p>';
           return;
@@ -603,8 +636,7 @@
                   <button class="fav-btn ${isFav?'active':''}" data-id="${p.id}">${isFav?'❤️':'🤍'}</button>
                 </div>
               </div>
-            </div>
-          `;
+            </div>`;
         }).join('');
 
         document.querySelectorAll('.product-card').forEach(card => {
@@ -613,32 +645,25 @@
             openProductModal(Number(card.dataset.id));
           });
         });
-
-        document.querySelectorAll('.add-cart-btn').forEach(btn => {
-          btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            addToCart(Number(btn.dataset.id));
-          });
-        });
-
-        document.querySelectorAll('.fav-btn').forEach(btn => {
-          btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            toggleFavorite(Number(btn.dataset.id));
-            renderProducts();
-            updateFavBadge();
-          });
-        });
+        document.querySelectorAll('.add-cart-btn').forEach(b => b.addEventListener('click', (e) => {
+          e.stopPropagation();
+          addToCart(Number(b.dataset.id));
+        }));
+        document.querySelectorAll('.fav-btn').forEach(b => b.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleFavorite(Number(b.dataset.id));
+          renderProducts();
+          updateFavBadge();
+        }));
       }
 
       function openProductModal(id) {
-        const products = getProducts();
-        const p = products.find(pr => pr.id === id);
+        const p = getProducts().find(pr => pr.id === id);
         if (!p) return;
         currentProductId = p.id;
         modalImg.src = p.image || 'https://placehold.co/400x300/f6ecec/b58383?text=Kein+Bild';
         modalName.textContent = p.name;
-        modalDesc.textContent = p.description || 'Handgefertigtes Unikat.';
+        modalDesc.textContent = p.description || 'Ein handgefertigtes Unikat.';
         modalPrice.textContent = formatEuro(p.price);
         productModal.classList.add('active');
         overlay.classList.add('show');
@@ -646,27 +671,17 @@
 
       function addToCart(id) {
         const cart = getCart();
-        const existing = cart.find(item => item.id === id);
-        if (existing) {
-          existing.quantity += 1;
-        } else {
-          cart.push({ id: id, quantity: 1 });
-        }
+        const ex = cart.find(i => i.id === id);
+        ex ? ex.quantity++ : cart.push({ id, quantity: 1 });
         saveCart(cart);
         updateCartBadge();
         renderCartSidebar();
-        showToast('Produkt zum Warenkorb hinzugefügt 🛒');
+        showToast('Zum Warenkorb hinzugefügt 🛒');
       }
 
       function toggleFavorite(id) {
         let favs = getFavorites();
-        if (favs.includes(id)) {
-          favs = favs.filter(f => f !== id);
-          showToast('Aus Favoriten entfernt');
-        } else {
-          favs.push(id);
-          showToast('Zu Favoriten hinzugefügt ❤️');
-        }
+        favs.includes(id) ? favs = favs.filter(f => f !== id) : favs.push(id);
         saveFavorites(favs);
       }
 
@@ -676,83 +691,62 @@
         if (cart.length === 0) {
           cartItemsDiv.innerHTML = '<p style="color:#b09b9b;">Warenkorb ist leer.</p>';
           cartTotalSpan.textContent = '0,00 €';
-        } else {
-          cartItemsDiv.innerHTML = cart.map(item => {
-            const p = products.find(pr => pr.id === item.id);
-            if (!p) return '';
-            return `
-              <div class="cart-item">
-                <img src="${p.image || 'https://placehold.co/60/f6ecec'}" onerror="this.src='https://placehold.co/60/f6ecec'">
-                <div style="flex:1;">
-                  <strong>${p.name}</strong>
-                  <div style="display:flex; align-items:center; gap:0.5rem; margin-top:0.3rem;">
-                    <button class="qty-btn" data-id="${item.id}" data-action="dec">−</button>
-                    <span>${item.quantity}</span>
-                    <button class="qty-btn" data-id="${item.id}" data-action="inc">+</button>
-                  </div>
-                </div>
-                <span style="font-weight:600;">${formatEuro(p.price * item.quantity)}</span>
-              </div>
-            `;
-          }).join('');
-          const total = cart.reduce((sum, item) => {
-            const p = products.find(pr => pr.id === item.id);
-            return sum + (p ? p.price * item.quantity : 0);
-          }, 0);
-          cartTotalSpan.textContent = formatEuro(total);
-
-          document.querySelectorAll('.qty-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-              e.stopPropagation();
-              adjustCartQuantity(Number(btn.dataset.id), btn.dataset.action);
-            });
-          });
+          return;
         }
+        cartItemsDiv.innerHTML = cart.map(item => {
+          const p = products.find(pr => pr.id === item.id);
+          if (!p) return '';
+          return `
+            <div class="cart-item">
+              <img src="${p.image || 'https://placehold.co/60/f6ecec'}">
+              <div style="flex:1;">
+                <strong>${p.name}</strong>
+                <div style="display:flex; align-items:center; gap:0.5rem; margin-top:0.3rem;">
+                  <button class="qty-btn" data-id="${item.id}" data-action="dec">−</button>
+                  <span>${item.quantity}</span>
+                  <button class="qty-btn" data-id="${item.id}" data-action="inc">+</button>
+                </div>
+              </div>
+              <span style="font-weight:600;">${formatEuro(p.price * item.quantity)}</span>
+            </div>`;
+        }).join('');
+        const total = cart.reduce((s, i) => {
+          const p = products.find(pr => pr.id === i.id);
+          return s + (p ? p.price * i.quantity : 0);
+        }, 0);
+        cartTotalSpan.textContent = formatEuro(total);
+        document.querySelectorAll('.qty-btn').forEach(b => b.addEventListener('click', (e) => {
+          e.stopPropagation();
+          adjustCartQuantity(Number(b.dataset.id), b.dataset.action);
+        }));
       }
 
       function adjustCartQuantity(id, action) {
         let cart = getCart();
         const item = cart.find(i => i.id === id);
         if (!item) return;
-        if (action === 'inc') item.quantity += 1;
-        else if (action === 'dec') {
-          item.quantity -= 1;
-          if (item.quantity <= 0) cart = cart.filter(i => i.id !== id);
-        }
+        action === 'inc' ? item.quantity++ : item.quantity--;
+        if (item.quantity <= 0) cart = cart.filter(i => i.id !== id);
         saveCart(cart);
         updateCartBadge();
         renderCartSidebar();
       }
 
-      function openCart() {
-        cartSidebar.classList.add('open');
-        overlay.classList.add('show');
-        renderCartSidebar();
-      }
-      function closeCart() {
-        cartSidebar.classList.remove('open');
-        overlay.classList.remove('show');
-      }
+      function openCart() { cartSidebar.classList.add('open'); overlay.classList.add('show'); renderCartSidebar(); }
+      function closeCart() { cartSidebar.classList.remove('open'); overlay.classList.remove('show'); }
 
       function submitOrder() {
         const name = document.getElementById('customerName').value.trim();
         const phone = document.getElementById('customerPhone').value.trim();
         const address = document.getElementById('customerAddress').value.trim();
-        const note = document.getElementById('orderNote').value.trim();
-        if (!name || !phone) {
-          showToast('Name und Telefon sind erforderlich!');
-          return;
-        }
+        if (!name || !phone) { showToast('Name und Telefon sind Pflicht!'); return; }
         const cart = getCart();
-        if (cart.length === 0) {
-          showToast('Warenkorb ist leer!');
-          return;
-        }
+        if (cart.length === 0) { showToast('Warenkorb ist leer!'); return; }
         const orders = getOrders();
         orders.push({
           id: Date.now(),
           items: cart,
-          customer: { name, phone, address, note },
+          customer: { name, phone, address },
           date: new Date().toLocaleString('de-DE'),
           status: 'Neu'
         });
@@ -764,20 +758,38 @@
         orderModal.classList.remove('active');
         overlay.classList.remove('show');
         showToast('Bestellung aufgegeben! 📦');
-        ['customerName','customerPhone','customerAddress','orderNote'].forEach(id => document.getElementById(id).value = '');
+        ['customerName','customerPhone','customerAddress'].forEach(id => document.getElementById(id).value = '');
+      }
+
+      function sendContactMessage() {
+        const name = document.getElementById('contactName').value.trim();
+        const email = document.getElementById('contactEmail').value.trim();
+        const msg = document.getElementById('contactMessage').value.trim();
+        if (!name || !msg) { showToast('Name und Nachricht erforderlich!'); return; }
+        const messages = getMessages();
+        messages.push({
+          id: Date.now(),
+          name,
+          email,
+          message: msg,
+          date: new Date().toLocaleString('de-DE')
+        });
+        saveMessages(messages);
+        showToast('Nachricht gesendet! ✉️');
+        contactModal.classList.remove('active');
+        overlay.classList.remove('show');
+        document.getElementById('contactName').value = '';
+        document.getElementById('contactEmail').value = '';
+        document.getElementById('contactMessage').value = '';
       }
 
       function openAdminModal() {
-        adminModal.classList.add('active');
-        overlay.classList.add('show');
+        adminModal.classList.add('active'); overlay.classList.add('show');
         document.getElementById('adminLogin').style.display = 'block';
         document.getElementById('adminPanel').classList.remove('active');
         document.getElementById('adminPassInput').value = '';
       }
-      function closeAdminModal() {
-        adminModal.classList.remove('active');
-        overlay.classList.remove('show');
-      }
+      function closeAdminModal() { adminModal.classList.remove('active'); overlay.classList.remove('show'); }
 
       document.getElementById('loginAdminBtn').addEventListener('click', () => {
         if (document.getElementById('adminPassInput').value === localStorage.getItem(STORAGE_ADMIN_PASS)) {
@@ -786,32 +798,23 @@
           showToast('Willkommen, Administrator 👋');
           renderAdminProducts();
           renderAdminOrders();
-          document.querySelector('.admin-tab[data-tab="addProduct"]').click();
-        } else {
-          showToast('Falsches Passwort!');
-        }
+          renderAdminMessages();
+          document.getElementById('addProduct').style.display = 'block';
+        } else showToast('Falsches Passwort!');
       });
 
-      document.querySelectorAll('.admin-tab').forEach(tab => {
-        tab.addEventListener('click', () => {
-          document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
-          tab.classList.add('active');
-          document.querySelectorAll('.admin-tab-content').forEach(c => c.style.display = 'none');
-          document.getElementById(tab.dataset.tab).style.display = 'block';
-        });
-      });
+      document.querySelectorAll('.admin-tab').forEach(tab => tab.addEventListener('click', () => {
+        document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        document.querySelectorAll('.admin-tab-content').forEach(c => c.style.display = 'none');
+        document.getElementById(tab.dataset.tab).style.display = 'block';
+      }));
 
       document.getElementById('productImageInput').addEventListener('change', function(e) {
-        const file = e.target.files[0];
-        const preview = document.getElementById('imagePreview');
-        if (file) {
-          const reader = new FileReader();
-          reader.onload = ev => { preview.src = ev.target.result; preview.style.display = 'block'; };
-          reader.readAsDataURL(file);
-        } else preview.style.display = 'none';
+        const f = e.target.files[0], prev = document.getElementById('imagePreview');
+        if (f) { const r = new FileReader(); r.onload = ev => { prev.src = ev.target.result; prev.style.display = 'block'; }; r.readAsDataURL(f); }
+        else prev.style.display = 'none';
       });
-
-      function parsePriceInput(val) { return val.replace(',', '.'); }
 
       document.getElementById('saveProduct').addEventListener('click', function() {
         const editId = this.dataset.editId ? Number(this.dataset.editId) : null;
@@ -820,7 +823,7 @@
         const desc = document.getElementById('productDesc').value.trim();
         const preview = document.getElementById('imagePreview');
         if (!name || !priceRaw) { showToast('Name und Preis erforderlich!'); return; }
-        const price = parseFloat(parsePriceInput(priceRaw));
+        const price = parseFloat(priceRaw.replace(',', '.'));
         if (isNaN(price)) { showToast('Gültigen Preis eingeben.'); return; }
 
         if (editId) {
@@ -837,15 +840,9 @@
           delete this.dataset.editId;
         } else {
           const products = getProducts();
-          products.push({
-            id: Date.now(),
-            name,
-            price: price.toFixed(2),
-            description: desc,
-            image: preview.style.display !== 'none' ? preview.src : ''
-          });
+          products.push({ id: Date.now(), name, price: price.toFixed(2), description: desc, image: preview.style.display !== 'none' ? preview.src : '' });
           saveProducts(products);
-          showToast('Produkt hinzugefügt! 🧵');
+          showToast('Produkt hinzugefügt 🧵');
         }
         ['productName','productPrice','productDesc'].forEach(id => document.getElementById(id).value = '');
         document.getElementById('productImageInput').value = '';
@@ -856,99 +853,86 @@
 
       function renderAdminProducts() {
         const products = getProducts();
-        const container = document.getElementById('productListAdmin');
-        if (products.length === 0) {
-          container.innerHTML = '<p style="color:#b09b9b;">Keine Produkte.</p>';
-          return;
-        }
-        container.innerHTML = products.map(p => `
+        const c = document.getElementById('productListAdmin');
+        if (products.length === 0) { c.innerHTML = '<p style="color:#b09b9b;">Keine Produkte.</p>'; return; }
+        c.innerHTML = products.map(p => `
           <div style="display:flex; gap:1rem; align-items:center; margin-bottom:1rem; border-bottom:1px solid #f0e4e4; padding-bottom:0.8rem;">
             <img src="${p.image || 'https://placehold.co/50/f6ecec'}" width="50" height="50" style="object-fit:cover; border-radius:10px;">
             <div style="flex:1;"><strong>${p.name}</strong> - ${formatEuro(p.price)}</div>
             <button class="btn btn-outline edit-product-btn" data-id="${p.id}">Bearbeiten</button>
             <button class="btn btn-outline delete-product-btn" data-id="${p.id}" style="color:#b14444; border-color:#e6c0c0;">Löschen</button>
-          </div>
-        `).join('');
-
-        document.querySelectorAll('.delete-product-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            let products = getProducts().filter(p => p.id !== Number(btn.dataset.id));
-            saveProducts(products);
-            renderProducts();
-            renderAdminProducts();
-            showToast('Produkt gelöscht.');
-          });
-        });
-        document.querySelectorAll('.edit-product-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const p = getProducts().find(pr => pr.id === Number(btn.dataset.id));
-            if (!p) return;
-            document.getElementById('productName').value = p.name;
-            document.getElementById('productPrice').value = p.price.replace('.', ',');
-            document.getElementById('productDesc').value = p.description || '';
-            const preview = document.getElementById('imagePreview');
-            if (p.image) { preview.src = p.image; preview.style.display = 'block'; }
-            else preview.style.display = 'none';
-            document.querySelector('.admin-tab[data-tab="addProduct"]').click();
-            document.getElementById('saveProduct').dataset.editId = p.id;
-            showToast('Produkt zur Bearbeitung geöffnet.');
-          });
-        });
+          </div>`).join('');
+        document.querySelectorAll('.delete-product-btn').forEach(b => b.addEventListener('click', () => {
+          saveProducts(getProducts().filter(p => p.id !== Number(b.dataset.id)));
+          renderProducts(); renderAdminProducts(); showToast('Produkt gelöscht.');
+        }));
+        document.querySelectorAll('.edit-product-btn').forEach(b => b.addEventListener('click', () => {
+          const p = getProducts().find(pr => pr.id === Number(b.dataset.id));
+          if (!p) return;
+          document.getElementById('productName').value = p.name;
+          document.getElementById('productPrice').value = p.price.replace('.', ',');
+          document.getElementById('productDesc').value = p.description || '';
+          const prev = document.getElementById('imagePreview');
+          if (p.image) { prev.src = p.image; prev.style.display = 'block'; } else prev.style.display = 'none';
+          document.querySelector('.admin-tab[data-tab="addProduct"]').click();
+          document.getElementById('saveProduct').dataset.editId = p.id;
+          showToast('Produkt zur Bearbeitung geöffnet.');
+        }));
       }
 
       function renderAdminOrders() {
         const orders = getOrders();
-        const container = document.getElementById('orderListAdmin');
-        if (orders.length === 0) {
-          container.innerHTML = '<p style="color:#b09b9b;">Keine Bestellungen.</p>';
-          return;
-        }
+        const c = document.getElementById('orderListAdmin');
+        if (orders.length === 0) { c.innerHTML = '<p style="color:#b09b9b;">Keine Bestellungen.</p>'; return; }
         const products = getProducts();
-        container.innerHTML = orders.slice().reverse().map(order => {
-          const itemsHtml = order.items.map(item => {
-            const p = products.find(pr => pr.id === item.id);
-            return p ? `${p.name} x${item.quantity}` : 'Unbekannt';
-          }).join('<br>');
-          return `
-            <div class="order-item">
-              <div style="display:flex; justify-content:space-between;">
-                <strong>🆔 Bestellung #${order.id}</strong>
-                <button class="btn-delete-order" data-id="${order.id}">🗑️ Ablehnen / Löschen</button>
-              </div>
-              <div style="color:#888; font-size:0.85rem;">${order.date}</div>
-              <div><strong>Kunde:</strong> ${order.customer.name} | 📞 ${order.customer.phone}</div>
-              <div><strong>Adresse:</strong> ${order.customer.address || '-'}</div>
-              <div><strong>Nachricht:</strong> ${order.customer.note || '-'}</div>
-              <div><strong>Produkte:</strong><br>${itemsHtml}</div>
-              <div style="margin-top:0.5rem;"><strong>Status:</strong>
-                <select class="order-status" data-id="${order.id}">
-                  <option value="Neu" ${order.status==='Neu'?'selected':''}>Neu</option>
-                  <option value="In Bearbeitung" ${order.status==='In Bearbeitung'?'selected':''}>In Bearbeitung</option>
-                  <option value="Versendet" ${order.status==='Versendet'?'selected':''}>Versendet</option>
-                  <option value="Abgeschlossen" ${order.status==='Abgeschlossen'?'selected':''}>Abgeschlossen</option>
-                </select>
-              </div>
-            </div>
-          `;
+        c.innerHTML = orders.slice().reverse().map(o => {
+          const items = o.items.map(i => { const p = products.find(pr => pr.id === i.id); return p ? `${p.name} x${i.quantity}` : 'Unbekannt'; }).join('<br>');
+          return `<div class="order-item">
+            <div style="display:flex; justify-content:space-between;"><strong>🆔 #${o.id}</strong>
+            <button class="btn-delete-order" data-id="${o.id}">🗑️ Löschen</button></div>
+            <div style="color:#888;font-size:0.85rem;">${o.date}</div>
+            <div><strong>Kunde:</strong> ${o.customer.name} | 📞 ${o.customer.phone}</div>
+            <div><strong>Adresse:</strong> ${o.customer.address || '-'}</div>
+            <div><strong>Artikel:</strong><br>${items}</div>
+            <div style="margin-top:0.5rem;"><strong>Status:</strong>
+              <select class="order-status" data-id="${o.id}">
+                <option value="Neu" ${o.status==='Neu'?'selected':''}>Neu</option>
+                <option value="In Bearbeitung" ${o.status==='In Bearbeitung'?'selected':''}>In Bearbeitung</option>
+                <option value="Versendet" ${o.status==='Versendet'?'selected':''}>Versendet</option>
+                <option value="Abgeschlossen" ${o.status==='Abgeschlossen'?'selected':''}>Abgeschlossen</option>
+              </select></div></div>`;
         }).join('');
+        document.querySelectorAll('.order-status').forEach(s => s.addEventListener('change', (e) => {
+          let orders = getOrders(); const o = orders.find(o => o.id === Number(e.target.dataset.id));
+          if (o) { o.status = e.target.value; saveOrders(orders); showToast('Status aktualisiert.'); renderAdminOrders(); }
+        }));
+        document.querySelectorAll('.btn-delete-order').forEach(b => b.addEventListener('click', () => {
+          if (confirm('Bestellung wirklich löschen?')) {
+            saveOrders(getOrders().filter(o => o.id !== Number(b.dataset.id)));
+            showToast('Bestellung gelöscht.'); renderAdminOrders();
+          }
+        }));
+      }
 
-        document.querySelectorAll('.order-status').forEach(sel => {
-          sel.addEventListener('change', (e) => {
-            let orders = getOrders();
-            const order = orders.find(o => o.id === Number(e.target.dataset.id));
-            if (order) { order.status = e.target.value; saveOrders(orders); showToast('Status aktualisiert.'); renderAdminOrders(); }
-          });
-        });
-        document.querySelectorAll('.btn-delete-order').forEach(btn => {
-          btn.addEventListener('click', () => {
-            if (confirm('Bestellung wirklich löschen?')) {
-              let orders = getOrders().filter(o => o.id !== Number(btn.dataset.id));
-              saveOrders(orders);
-              showToast('Bestellung gelöscht.');
-              renderAdminOrders();
-            }
-          });
-        });
+      function renderAdminMessages() {
+        const msgs = getMessages();
+        const c = document.getElementById('messageListAdmin');
+        if (msgs.length === 0) { c.innerHTML = '<p style="color:#b09b9b;">Keine Nachrichten.</p>'; return; }
+        c.innerHTML = msgs.slice().reverse().map(m => `
+          <div class="message-item">
+            <div style="display:flex; justify-content:space-between;">
+              <strong>✉️ ${m.name}</strong>
+              <button class="btn-delete-message" data-id="${m.id}">🗑️ Löschen</button>
+            </div>
+            <div style="color:#888;font-size:0.85rem;">${m.date} ${m.email ? '| ' + m.email : ''}</div>
+            <div style="margin-top:0.5rem; white-space:pre-wrap;">${m.message}</div>
+          </div>`).join('');
+        document.querySelectorAll('.btn-delete-message').forEach(b => b.addEventListener('click', () => {
+          if (confirm('Nachricht löschen?')) {
+            saveMessages(getMessages().filter(m => m.id !== Number(b.dataset.id)));
+            showToast('Nachricht gelöscht.'); renderAdminMessages();
+          }
+        }));
       }
 
       // EVENT LISTENER
@@ -956,11 +940,8 @@
       document.getElementById('cartBtn').addEventListener('click', openCart);
       document.getElementById('closeCart').addEventListener('click', closeCart);
       overlay.addEventListener('click', () => {
-        closeCart();
-        productModal.classList.remove('active');
-        orderModal.classList.remove('active');
-        adminModal.classList.remove('active');
-        overlay.classList.remove('show');
+        closeCart(); productModal.classList.remove('active'); orderModal.classList.remove('active');
+        contactModal.classList.remove('active'); adminModal.classList.remove('active'); overlay.classList.remove('show');
       });
       document.getElementById('closeProductModal').addEventListener('click', () => { productModal.classList.remove('active'); overlay.classList.remove('show'); });
       document.getElementById('modalAddCart').addEventListener('click', () => {
@@ -972,24 +953,24 @@
       });
       document.getElementById('closeOrderModal').addEventListener('click', () => { orderModal.classList.remove('active'); overlay.classList.remove('show'); });
       document.getElementById('submitOrder').addEventListener('click', submitOrder);
+      document.getElementById('contactBtn').addEventListener('click', () => { contactModal.classList.add('active'); overlay.classList.add('show'); });
+      document.getElementById('closeContactModal').addEventListener('click', () => { contactModal.classList.remove('active'); overlay.classList.remove('show'); });
+      document.getElementById('sendContactBtn').addEventListener('click', sendContactMessage);
       document.getElementById('adminBtn').addEventListener('click', openAdminModal);
       document.getElementById('closeAdminModal').addEventListener('click', closeAdminModal);
       document.getElementById('favBtn').addEventListener('click', () => {
         const favs = getFavorites();
         if (favs.length === 0) { showToast('Keine Favoriten.'); return; }
-        const products = getProducts().filter(p => favs.includes(p.id));
-        productGrid.innerHTML = products.length ? products.map(p => `
+        const prods = getProducts().filter(p => favs.includes(p.id));
+        productGrid.innerHTML = prods.length ? prods.map(p => `
           <div class="product-card" data-id="${p.id}">
             <img class="product-img" src="${p.image || 'https://placehold.co/300x230/f6ecec/b58383'}">
             <div class="product-info"><div class="product-name">${p.name}</div><div class="product-price">${formatEuro(p.price)}</div></div>
-          </div>`).join('') : '<p style="grid-column:1/-1;">Keine Favoriten gefunden.</p>';
-        document.querySelectorAll('.product-card').forEach(card => card.addEventListener('click', () => openProductModal(Number(card.dataset.id))));
+          </div>`).join('') : '<p>Keine Favoriten.</p>';
+        document.querySelectorAll('.product-card').forEach(c => c.addEventListener('click', () => openProductModal(Number(c.dataset.id))));
       });
 
-      updateCartBadge();
-      updateFavBadge();
-      renderProducts();
-      renderCartSidebar();
+      updateCartBadge(); updateFavBadge(); renderProducts(); renderCartSidebar();
     })();
   </script>
 </body>
